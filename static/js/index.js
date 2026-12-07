@@ -1,5 +1,39 @@
 // Initialize the qualitative-results carousel and small UX helpers.
 document.addEventListener('DOMContentLoaded', function () {
+  const gallery = document.querySelector('.comparison-gallery');
+  if (gallery) {
+    const controls = gallery.querySelector('.gallery-controls');
+    const selectors = Array.from(controls.querySelectorAll('button[aria-controls]'));
+    const status = controls.querySelector('[role="status"]');
+    let currentIndex = 0;
+
+    function showDataset(index) {
+      currentIndex = (index + selectors.length) % selectors.length;
+      selectors.forEach((button, i) => {
+        const selected = i === currentIndex;
+        document.getElementById(button.getAttribute('aria-controls')).hidden = !selected;
+        button.classList.toggle('is-selected', selected);
+        button.setAttribute('aria-pressed', String(selected));
+      });
+      status.textContent = selectors[currentIndex].textContent + ' (' + (currentIndex + 1) + '/' + selectors.length + ')';
+    }
+
+    selectors.forEach((button, index) => {
+      button.addEventListener('click', () => showDataset(index));
+    });
+    controls.querySelectorAll('[data-step]').forEach(button => {
+      button.addEventListener('click', () => showDataset(currentIndex + Number(button.dataset.step)));
+    });
+    controls.addEventListener('keydown', event => {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      showDataset(currentIndex + (event.key === 'ArrowLeft' ? -1 : 1));
+      selectors[currentIndex].focus();
+    });
+    showDataset(0);
+    controls.hidden = false;
+  }
+
   // bulma-carousel
   if (window.bulmaCarousel) {
     bulmaCarousel.attach('#results-carousel', {

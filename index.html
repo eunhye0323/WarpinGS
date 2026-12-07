@@ -19,7 +19,7 @@
   <!-- Open Graph / social preview -->
   <meta property="og:title" content="WarpinGS: Real-View-Guided Pseudo-View Generation and Supervision for Sparse-View Gaussian Splatting">
   <meta property="og:description" content="Generated-view depth targets traced from real-view planes and a persistent scale-invariant real-view anchor, in every round of a generative sparse-view reconstruction loop.">
-  <meta property="og:image" content="./static/images/anchorgs_teaser_replica2.jpg">
+  <meta property="og:image" content="./static/images/comparison_replica.png">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
 
@@ -76,7 +76,7 @@
 <!-- ===================== TEASER ===================== -->
 <section class="hero teaser">
   <div class="teaser-wide">
-    <img src="./static/images/teaser_replica_scan2_img23.png" alt="Comparison with baselines on Replica scan2, a held-out test view from 5 input views: rendered RGB (top), depth of the extracted mesh (middle) and the shaded mesh (bottom) of 2DGS, MAtCha, GuidedVD, G4Splat, ours and GT, with the window region boxed in red" data-ko-alt="입력 영상 5장으로 복원한 Replica scan2의 테스트 시점. 2DGS, MAtCha, GuidedVD, G4Splat, 제안 방법, 기준 데이터의 RGB 렌더링(위), 메시 깊이(가운데), 음영 메시(아래)를 비교합니다. 빨간 상자는 창문 영역을 표시합니다." class="teaser-img">
+    <img src="./static/images/comparison_replica.png" width="2000" height="605" alt="Comparison with baselines on Replica scan2, a held-out test view from 5 input views: rendered RGB (top), depth of the extracted mesh (middle) and the shaded mesh (bottom) of 2DGS, MAtCha, GuidedVD, G4Splat, ours and GT, with the window region boxed in red" data-ko-alt="입력 영상 5장으로 복원한 Replica scan2의 테스트 시점. 2DGS, MAtCha, GuidedVD, G4Splat, 제안 방법, 기준 데이터의 RGB 렌더링(위), 메시 깊이(가운데), 음영 메시(아래)를 비교합니다. 빨간 상자는 창문 영역을 표시합니다." class="teaser-img">
   </div>
   <div class="container is-max-desktop">
     <div class="hero-body pt-3">
@@ -182,7 +182,7 @@
           <tr>
             <th scope="col" rowspan="2"><span lang="en" class="lang-en">Dataset<br>(# of Scenes)</span><span lang="ko" class="lang-ko">데이터셋<br>(장면 수)</span></th>
             <th scope="col" rowspan="2"><span lang="en" class="lang-en">Method</span><span lang="ko" class="lang-ko">방법</span></th>
-            <th scope="colgroup" colspan="3"><span lang="en" class="lang-en">Reconstruction</span><span lang="ko" class="lang-ko">3D 복원</span></th>
+            <th scope="colgroup" colspan="3"><span lang="en" class="lang-en">Reconstruction</span><span lang="ko" class="lang-ko">3D 재구성</span></th>
             <th scope="colgroup" colspan="3"><span lang="en" class="lang-en">Rendering</span><span lang="ko" class="lang-ko">렌더링</span></th>
           </tr>
           <tr>
@@ -377,6 +377,34 @@
     <h2 class="title is-3 has-text-centered">
       <span lang="en" class="lang-en">Qualitative Results</span><span lang="ko" class="lang-ko">정성적 결과</span>
     </h2>
+    <h3 class="title is-5 has-text-centered" id="five-view-results">
+      <span lang="en" class="lang-en">Reconstruction and rendering (5 input views)</span><span lang="ko" class="lang-ko">3D 재구성 및 렌더링 (입력 시점 5개)</span>
+    </h3>
+    <div class="comparison-gallery" role="group" aria-labelledby="five-view-results">
+      <div class="gallery-controls" hidden>
+        <button type="button" class="button gallery-step" data-step="-1" aria-label="Previous dataset" data-ko-aria-label="이전 데이터셋"><span aria-hidden="true">&larr;</span></button>
+        <div class="buttons has-addons is-centered cmp-tabs" role="group" aria-label="Choose a dataset" data-ko-aria-label="데이터셋 선택">
+          <button type="button" class="button is-small" aria-controls="comparison-replica">Replica</button>
+          <button type="button" class="button is-small" aria-controls="comparison-scannetpp">ScanNet++</button>
+          <button type="button" class="button is-small" aria-controls="comparison-deep-blending">Deep Blending</button>
+        </div>
+        <button type="button" class="button gallery-step" data-step="1" aria-label="Next dataset" data-ko-aria-label="다음 데이터셋"><span aria-hidden="true">&rarr;</span></button>
+        <span class="is-sr-only" role="status" aria-live="polite"></span>
+      </div>
+      <div id="comparison-replica">
+        <a href="./static/images/comparison_replica.png"><img src="./static/images/comparison_replica.png" width="2000" height="605" loading="lazy" alt="Replica"></a>
+      </div>
+      <div id="comparison-scannetpp">
+        <a href="./static/images/comparison_scannetpp.png"><img src="./static/images/comparison_scannetpp.png" width="2000" height="702" loading="lazy" alt="ScanNet++"></a>
+      </div>
+      <div id="comparison-deep-blending">
+        <a href="./static/images/comparison_deep_blending.png"><img src="./static/images/comparison_deep_blending.png" width="2000" height="702" loading="lazy" alt="Deep Blending"></a>
+      </div>
+      <p class="has-text-centered video-caption">
+        <span lang="en" class="lang-en">From left to right, the columns show 2DGS, MAtCha, GuidedVD, G4Splat, WarPinGS, and ground truth (GT). From top to bottom, the rows show color renderings, mesh depth, and shaded meshes.</span>
+        <span lang="ko" class="lang-ko">왼쪽부터 2DGS, MAtCha, GuidedVD, G4Splat, WarPinGS, GT 이미지를 비교합니다. 위에서부터 컬러 렌더링, 메시 깊이, 음영 처리한 메시를 나타냅니다.</span>
+      </p>
+    </div>
     <!--
     <h3 class="title is-5 has-text-centered">Replica scan1 (5 input views)</h3>
       <div class="cmp-switch">
@@ -416,7 +444,7 @@
         </div>
         <p class="has-text-centered video-caption">
           <span lang="en" class="lang-en">Drag the two handles, or press on the video to move the boundaries.</span>
-          <span lang="ko" class="lang-ko">두 경계선의 손잡이를 끌거나 영상 위를 눌러 비교 영역을 조절하세요.</span>
+          <span lang="ko" class="lang-ko">두 경계선의 손잡이를 끌거나 영상 위를 눌러 비교 영역을 조절해주세요.</span>
         </p>
       </div>
   </div>
